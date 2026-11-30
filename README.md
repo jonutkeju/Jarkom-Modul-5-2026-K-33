@@ -31,7 +31,7 @@ Modul 5 membangun jaringan **Operation Geofront** pada GNS3 dengan prefix kelomp
 
 Membagi `10.80.0.0/16` dengan **VLSM** untuk 17 LAN dan 16 link antar-router. Setiap subnet memakai prefix terkecil yang masih muat, yaitu `IP terpakai + 2 <= 2^n` (ditambah alamat network dan broadcast), lalu prefix = `32 - n`. Alokasi diurutkan dari kebutuhan terbesar (`/23`) sampai terkecil (`/30`). Link antar-router hanya berisi dua interface router sehingga tidak memiliki gateway.
 
-Tabel lengkap juga tersedia di [Google Sheets](https://docs.google.com/spreadsheets/d/1frdLRy95Y-YE9EwFbvnh2YsK2hnSbgee6IIEEGw4L2U/edit?usp=sharing) dan berkas `soal1/K-33 Modul 5 Komdat Jarkom.xlsx`.
+Tabel lengkap juga tersedia di [Google Sheets](https://docs.google.com/spreadsheets/d/1frdLRy95Y-YE9EwFbvnh2YsK2hnSbgee6IIEEGw4L2U/edit?usp=sharing) dan berkas `src/01/K-33 Modul 5 Komdat Jarkom.xlsx`.
 
 | Subnet | Network | Prefix | Gateway | Broadcast | IP Terpakai | Sisa | Node / Link |
 | :-- | :-- | :-: | :-- | :-- | --: | --: | :-- |
@@ -75,7 +75,7 @@ Pohon membagi `10.80.0.0/16` menjadi dua di setiap percabangan sampai ke blok ya
 
 `A9 (10.80.4.48/29)` → `A30 (10.80.4.156/30)` → `A20 (10.80.4.116/30)` → `A23 (10.80.4.128/30)` → `A13 (10.80.4.80/29)`
 
-![Pohon VLSM K-33](soal1/pohon_vlsm_k33.png)
+![Pohon VLSM K-33](src/01/pohon_vlsm_k33.png)
 
 ### C. Contoh Perhitungan Satu Subnet (A1, LAN Quarters)
 
@@ -104,7 +104,7 @@ n = ipaddress.ip_network("10.80.0.0/23")
 print(n.netmask, n.broadcast_address, n.num_addresses - 2)   # 255.255.254.0 10.80.1.255 510
 ```
 
-Rincian lengkap ada pada [`soal1/perhitungan_subnet.md`](soal1/perhitungan_subnet.md).
+Rincian lengkap ada pada [`src/01/perhitungan_subnet.md`](src/01/perhitungan_subnet.md).
 
 ### D. Pengujian
 
@@ -173,11 +173,11 @@ for x in "eth0 10.80.4.130 255.255.255.252" "eth1 10.80.4.161 255.255.255.252" "
 sh /root/shigeru.sh; echo "== Shigeru: ip_forward=$(cat /proc/sys/net/ipv4/ip_forward) =="; ip -br addr
 ```
 
-Router lain (Yui, Hikari, Asuka, Kaji, Misato, Fuyutsuki, Rei, Mari, Shinji, Kaworu, Kensuke, Ritsuko, Makoto, Toji, Maya) memakai pola yang sama dan skripnya ada di folder [`soal2/`](soal2/).
+Router lain (Yui, Hikari, Asuka, Kaji, Misato, Fuyutsuki, Rei, Mari, Shinji, Kaworu, Kensuke, Ritsuko, Makoto, Toji, Maya) memakai pola yang sama dan skripnya ada di folder [`src/02/`](src/02/).
 
 ### C. Pengujian
 
-Skrip uji ada pada [`soal2/testing.sh`](soal2/testing.sh). Pada setiap router jalankan `ip -br addr`, periksa `ip_forward=1` dan keberadaan `/root/<nama>.sh`, lalu ping kedua ujung tiap link. Contoh pada Gendou:
+Skrip uji ada pada [`src/02/testing.sh`](src/02/testing.sh). Pada setiap router jalankan `ip -br addr`, periksa `ip_forward=1` dan keberadaan `/root/<nama>.sh`, lalu ping kedua ujung tiap link. Contoh pada Gendou:
 
 ```sh
 ip -br addr; echo "ip_forward=$(cat /proc/sys/net/ipv4/ip_forward)"
@@ -226,7 +226,7 @@ Satu skrip `/root/soal3.sh` dipakai untuk semua router: node mengenali dirinya d
 
 ### B. Konfigurasi
 
-Cuplikan `soal3/soal3.sh` (Gendou, Yui, Shigeru, Fuyutsuki). Versi lengkap untuk seluruh 17 router ada di [`soal3/soal3.sh`](soal3/soal3.sh):
+Cuplikan `src/03/soal3.sh` (Gendou, Yui, Shigeru, Fuyutsuki). Versi lengkap untuk seluruh 17 router ada di [`src/03/soal3.sh`](src/03/soal3.sh):
 
 ```sh
 #!/bin/sh
@@ -282,7 +282,7 @@ Skrip dipasang ke hook persisten dengan menambahkan loop `for n in 1 ... 20` di 
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal3/testing.sh`](soal3/testing.sh).
+Skrip uji ada di [`src/03/testing.sh`](src/03/testing.sh).
 
 1. Pasang IP sementara pada Lilith, Sachiel, Comm-Net, dan Armisael lalu ping dari Armisael:
 
@@ -373,7 +373,7 @@ sh /root/soal4.sh
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal4/testing.sh`](soal4/testing.sh). Dari **Armisael** dan **Lilith**:
+Skrip uji ada di [`src/04/testing.sh`](src/04/testing.sh). Dari **Armisael** dan **Lilith**:
 
 ```sh
 ip -br addr show eth0; ip route; cat /etc/resolv.conf
@@ -444,7 +444,7 @@ iptables -P INPUT DROP; iptables -P FORWARD DROP
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal5/testing.sh`](soal5/testing.sh). Pada **Gendou**:
+Skrip uji ada di [`src/05/testing.sh`](src/05/testing.sh). Pada **Gendou**:
 
 ```sh
 iptables -S
@@ -508,7 +508,7 @@ Node yang tercakup: Quarters, Comm-Net, Hangar-Crew, Sachiel, Pen-Pen, Medic-Bay
 
 ### B. Konfigurasi
 
-Skrip lengkap ada di [`soal6/setup.sh`](soal6/setup.sh). Cuplikan pemetaan dan bagian penulisan berkas:
+Skrip lengkap ada di [`src/06/setup.sh`](src/06/setup.sh). Cuplikan pemetaan dan bagian penulisan berkas:
 
 ```sh
 #Node: Quarters, Comm-Net, Hangar-Crew, Sachiel, Pen-Pen, Medic-Bay, Relay-Node, Garden-Staff, Dock-Crew, Entry-Plug, Dummy-Plug, Magi-Casper, Magi-Balthasar, Magi-Melchior, Unit-01, Unit-02, Unit-00, Lilith, Adam, Zeruel, Armisael, Radar-Array, Archive-Vault, Spy, Tokyo3-Core.
@@ -560,7 +560,7 @@ fi
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal6/testing.sh`](soal6/testing.sh). Pada **Unit-01**:
+Skrip uji ada di [`src/06/testing.sh`](src/06/testing.sh). Pada **Unit-01**:
 
 ```sh
 t(){ if "$@" >/dev/null 2>&1; then echo "PASS $*"; else echo "FAIL $*"; fi; }
@@ -612,7 +612,7 @@ Pemasangan paket berjalan di background dengan retry loop (maksimal 30 kali, jed
 
 ### B. Konfigurasi
 
-Skrip lengkap ada di [`soal7/setup.sh`](soal7/setup.sh). Bagian utamanya:
+Skrip lengkap ada di [`src/07/setup.sh`](src/07/setup.sh). Bagian utamanya:
 
 ```sh
 soal7() {
@@ -634,7 +634,7 @@ soal7() {
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal7/testing.sh`](soal7/testing.sh). Tunggu sekitar 60 detik setelah setup, lalu pada setiap node MAGI:
+Skrip uji ada di [`src/07/testing.sh`](src/07/testing.sh). Tunggu sekitar 60 detik setelah setup, lalu pada setiap node MAGI:
 
 ```sh
 echo "== $(hostname) =="
@@ -690,7 +690,7 @@ Setiap koneksi yang masuk menerima balasan lalu ditutup (`-q 1`). Port `22` tida
 
 ### B. Konfigurasi
 
-Skrip lengkap ada di [`soal8/setup.sh`](soal8/setup.sh). Bagian utamanya:
+Skrip lengkap ada di [`src/08/setup.sh`](src/08/setup.sh). Bagian utamanya:
 
 ```sh
 soal8_svcs() {
@@ -721,7 +721,7 @@ soal8() {
 
 ### C. Pengujian
 
-Skrip uji ada di [`soal8/testing.sh`](soal8/testing.sh). Tunggu sekitar 60 detik setelah setup, lalu pada **Pen-Pen** dan **Tokyo3-Core**:
+Skrip uji ada di [`src/08/testing.sh`](src/08/testing.sh). Tunggu sekitar 60 detik setelah setup, lalu pada **Pen-Pen** dan **Tokyo3-Core**:
 
 ```sh
 echo "== $(hostname) =="; nc.traditional -h 2>&1 | head -1
@@ -807,7 +807,7 @@ snap() {
 
 ### C. Pengujian
 
-Skrip lengkap dan urutan uji ada di [`soal9/soal9.sh`](soal9/soal9.sh) dan [`soal9/testing.sh`](soal9/testing.sh).
+Skrip lengkap dan urutan uji ada di [`src/09/soal9.sh`](src/09/soal9.sh) dan [`src/09/testing.sh`](src/09/testing.sh).
 
 1. Snapshot sebelum sabotase dan baseline (semua harus `PASS`):
 
@@ -917,7 +917,7 @@ sh -n /root/fix10.sh && echo SYNTAX_OK
 
 ### C. Pengujian
 
-Skrip lengkap dan urutan uji ada di [`soal10/soal10.sh`](soal10/soal10.sh) dan [`soal10/testing.sh`](soal10/testing.sh).
+Skrip lengkap dan urutan uji ada di [`src/10/soal10.sh`](src/10/soal10.sh) dan [`src/10/testing.sh`](src/10/testing.sh).
 
 1. Persiapan (Gendou dan Misato): buat `fix10.sh`, unduh `break_nat.sh`, pasang `tcpdump`, pastikan kondisi sehat, lalu ambil snapshot `before10.txt`:
 
